@@ -1,10 +1,14 @@
-extern crate cbindgen;
-
-use std::env;
-use std::fs;
-use std::path::PathBuf;
-
+#[cfg(feature = "kagome-crates")]
 fn main() {
+    build_helper::run_cbindgen();
+}
+
+#[cfg(not(feature = "kagome-crates"))]
+fn main() {
+    use std::env;
+    use std::fs;
+    use std::path::PathBuf;
+
     let crate_dir = env::var("CARGO_MANIFEST_DIR").unwrap();
     let package_name = env::var("CARGO_PKG_NAME").unwrap();
     
@@ -26,4 +30,3 @@ fn main() {
 
     println!("cargo:rerun-if-changed=src/lib.rs");
 }
-

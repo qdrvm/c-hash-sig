@@ -1,10 +1,15 @@
 [package]
-name = "pq-bindings-c-rust"
+name = "c_hash_sig_crust"
 version = "0.1.0"
 edition = "2021"
 
 [lib]
+name = "c_hash_sig_crust"
 crate-type = ["cdylib", "staticlib"]
+
+[features]
+# Feature flag to enable kagome-crates integration
+kagome-crates = ["build-helper"]
 
 [dependencies]
 hashsig = { git = "https://github.com/b-wagn/hash-sig" }
@@ -13,4 +18,4 @@ bincode = { version = "2.0.1", features = ["serde"] }
 
 [build-dependencies]
 cbindgen = "0.27"
-
+build-helper = { path = "../build-helper", optional = true }
