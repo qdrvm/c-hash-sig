@@ -7,10 +7,15 @@ edition = "2021"
 name = "c_hash_sig_crust"
 crate-type = ["cdylib", "staticlib"]
 
+[features]
+# Feature flag to enable kagome-crates integration
+kagome-crates = ["build-helper"]
+
 [dependencies]
 hashsig = { git = "https://github.com/b-wagn/hash-sig" }
 rand = "0.9"
 bincode = { version = "2.0.1", features = ["serde"] }
 
 [build-dependencies]
-build-helper = { path = "../build-helper" }
+cbindgen = "0.27"
+build-helper = { path = "../build-helper", optional = true }
