@@ -1,5 +1,5 @@
 [package]
-name = "pq-bindings-c-rust"
+name = "c_hash_sig_crust"
 version = "0.1.0"
 edition = "2021"
 
@@ -12,5 +12,4 @@ rand = "0.9"
 bincode = { version = "2.0.1", features = ["serde"] }
 
 [build-dependencies]
-cbindgen = "0.27"
-
+build-helper = { path = "../build-helper" }
